@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sweetheart Patisserie draft</title>
+<meta name="claude:search" content="A full website draft for a kosher patisserie in Caulfield North, Melbourne. Swipe a carousel of photographed doughnuts, scroll to watch each one land on its card, browse the menu, build a box of six, ask about catering, book a table, buy a gift card and try the checkout. Mint and gold with large serif headlines and flowing curved text.">
+<meta name="description" content="Handmade kosher doughnuts, cakes, pastry and catering from Caulfield North, Melbourne.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="hd">
+  <div id="bar"><span>Open Sunday to Friday, 7 am to 3 pm</span><span>154 Hawthorn Road, Caulfield North</span></div>
+  <div id="nav">
+    <div class="l"><button id="open" aria-expanded="false">Menu</button><a href="#menu">Order</a><a href="#catering">Catering</a><a href="#story">Our story</a></div>
+    <a href="#home" aria-label="Sweetheart Patisserie, home"><span class="logo"></span></a>
+    <div class="r"><a href="#gift">Gift card</a><a href="#visit">Book a table</a><a href="#checkout" id="bag">Basket <span class="n">0</span></a></div>
+  </div>
+</header>
+<div id="sheet" hidden role="dialog" aria-label="Site menu"><button id="shut">Close</button><nav><a href="#home">Home</a><a href="#menu">Order</a><a href="#catering">Catering</a><a href="#story">Our story</a><a href="#visit">Visit and book</a><a href="#gift">Gift card</a></nav><p>154 Hawthorn Road, Caulfield North<br>Sunday to Friday, 7 am to 3 pm</p></div>
+<nav id="tabs" aria-label="Quick links"><a href="#home">Home</a><a href="#menu">Order</a><a href="#visit">Book</a><a href="#checkout">Basket <span class="n">0</span></a></nav>
+<div id="stage" aria-hidden="true"></div>
+
+<main id="main">
+<div class="view" data-v="home">
+  <section id="hero" aria-label="Doughnut flavours">
+    <div id="wash"></div><div id="halo"></div>
+    <div id="rw"><svg id="ring" viewBox="0 0 600 600" aria-hidden="true"><defs><path id="rp" d="M300 14a286 286 0 1 1-.01 0"/></defs><text><textPath href="#rp" textLength="1790">Made by hand in Caulfield North &#8226; Kosher &#8226; Baked fresh, gone by three &#8226; Made by hand in Caulfield North &#8226; Kosher &#8226; Baked fresh, gone by three &#8226; </textPath></text></svg></div>
+    <div id="say">
+      <h1 id="name" aria-live="polite">Strawberry vanilla</h1>
+      <p id="line">A wreath of vanilla cream holding a pool of strawberry.</p>
+      <p id="fact">$6.50. Contains eggs, wheat, dairy</p>
+      <div class="row">
+        <button class="btn ic" id="prev" aria-label="Previous flavour"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+        <button class="btn" id="want" data-put="d0">Add to basket</button>
+        <button class="btn ic" id="next" aria-label="Next flavour"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        <button class="ic" id="auto" aria-label="Pause slideshow"><svg viewBox="0 0 24 24"><path id="ap" d="M9 6v12M15 6v12"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section id="flavours" class="sec"><div class="run"><span>Doughnuts</span><a class="arrow" href="#menu">Full menu</a></div><h2>Eleven ways to fill a doughnut</h2><div id="cards"></div></section>
+  <section id="six" class="sec"><div class="g"><div><h2>Buy five, get one free</h2><p class="lede" style="margin-top:22px">Fill the box with up to three flavours. Six doughnuts for $32.50.</p><div id="pick"></div><p id="why" role="status"></p><button class="btn gold" id="buy"></button></div><div id="tray"></div></div></section>
+  <div class="wave" style="background:#fff"></div>
+  <section class="sec"><div class="run"><span>Our story</span><a class="arrow" href="#story">Meet Naama</a></div>
+    <div class="split"><img src="img/counter.jpg" alt="Naama leaning on the counter behind a row of tarts" loading="lazy"><div class="copy"><h2>From insurance to icing</h2><p>Naama spent almost ten years looking after insurance clients. Then she went after the thing she had wanted since she was a girl baking with her mum.</p><a class="btn gold" href="#story">Read her story</a></div></div></section>
+  <section class="sec" style="background:var(--mint);overflow:hidden"><div class="run"><span>From the kitchen</span><a class="arrow" href="#menu">Order cakes and pastry</a></div><h2>Cakes for the whole table</h2><div class="skew" tabindex="0" aria-label="Photos of cakes and pastry"></div></section>
+  <section class="sec"><div class="run"><span>Catering</span><a class="arrow" href="#catering">Plan an event</a></div>
+    <div class="split flip"><div class="copy"><h2>Lunch for ten, dessert for a hundred</h2><p>Morning teas, milestone birthdays and weddings. Kosher platters, mini desserts and savouries, delivered across Melbourne.</p><a class="btn gold" href="#catering">See the catering menu</a></div><img src="img/sandwich.jpg" alt="Two hands holding boards of filled pretzel rolls against a mint wall" loading="lazy"></div></section>
+  <section class="sec" style="background:var(--grey)"><div class="run"><span>Visit</span><a class="arrow" href="#visit">Book a table</a></div>
+    <div class="split"><h2>Come before it is gone</h2><div class="copy"><p>154 Hawthorn Road, Caulfield North VIC 3161</p><dl class="hours"></dl><div class="row"><a class="btn gold" data-map target="_blank" rel="noopener">Get directions</a><a class="btn gold" href="#visit">Book a table</a></div></div></div></section>
+</div>
+
+<div class="view" data-v="menu" hidden>
+  <div class="top"><h1>The menu</h1><p class="lede">Order cakes, pastry and sandwiches for pick up. Breakfast and salads are served at the table.</p></div>
+  <div id="filters" role="group" aria-label="Menu sections"></div>
+  <section class="sec" style="padding-top:0"><div id="list"></div><p style="color:var(--soft);margin-top:20px">Allergens are copied from the current online menu and still need the shop's check. Please ask before you order if you have an allergy.</p></section>
+</div>
+
+<div class="view" data-v="catering" hidden>
+  <div class="top"><h1>Catering</h1><p class="lede">Kosher menus for 10 to 100 guests, made by hand and delivered across Melbourne. Gluten free, nut free and vegan options on request.</p></div>
+  <section class="sec"><div class="split"><img src="img/sandwich.jpg" alt="Boards of filled pretzel rolls"><div class="copy"><h2>For the office</h2><p>Morning meetings, launches and team lunches. Breakfast platters, pretzel rolls, focaccias and something sweet to finish.</p></div></div></section>
+  <section class="sec"><div class="split flip"><div class="copy"><h2>For the big day</h2><p>Weddings, birthdays and engagements. Mini desserts, signature cakes and savouries, styled to suit your table.</p></div><img src="img/tarts.jpg" alt="Mini tarts with berries and pistachio" loading="lazy"></div></section>
+  <div class="wave"></div>
+  <section class="sec"><div class="run"><span>Catering menu</span><a class="arrow" href="#ask">Ask for a quote</a></div><div class="cols" id="cater"></div></section>
+  <section class="sec" style="overflow:hidden;padding-block:0"><div class="skew" tabindex="0" aria-label="Photos from the catering menu"></div></section>
+  <section class="sec" id="ask"><div class="split" style="align-items:start"><div class="copy"><h2>Tell us about your event</h2><p>We reply within 24 hours or on the next business day.</p></div>
+    <form data-send="enquire"><label>First name<input id="cf" required autocomplete="given-name"></label><label>Last name<input id="cl" autocomplete="family-name"></label><label>Phone<input id="cp" type="tel" autocomplete="tel"></label><label>Email<input id="ce" type="email" required autocomplete="email"></label><label>Guests<select id="cg"><option>10 to 20</option><option>21 to 50</option><option>51 to 100</option><option>More than 100</option></select></label><label>Event<select id="ct"><option>Corporate</option><option>Birthday</option><option>Wedding</option><option>Engagement</option><option>Something else</option></select></label><label>Event date<input id="cd" type="date"></label><label>How did you hear about us?<select id="ch"><option>Friend</option><option>Instagram</option><option>Google</option><option>Walked past</option></select></label><label class="w">Tell us more<textarea id="cm"></textarea></label><button class="btn gold">Send enquiry</button></form></div></section>
+</div>
+
+<div class="view" data-v="story" hidden>
+  <div class="top"><h1>Our story</h1></div>
+  <section class="sec"><div class="split"><img src="img/piping.jpg" alt="Naama piping cream onto small cakes"><div class="copy"><h2>Hello, I am Naama</h2><p>Baking was my dream from the days I cooked beside my mum and tried out recipes of my own. Life took me into insurance first, for close to ten years.</p><p>When I finally chased it, I trained in pastry at Danon Culinary School and fell for French desserts: small, precise and full of flavour.</p></div></div></section>
+  <div class="wave"></div>
+  <section class="sec"><div class="split flip"><div class="copy"><h2>Made to make you happy</h2><p>The patisserie is where I get to create. New desserts keep arriving, because the best part of the day is watching someone take the first bite.</p><p>Everything comes from our kosher kitchen in Caulfield North.</p><a class="btn gold" href="#visit">Come and say hello</a></div><img src="img/team.jpg" alt="Naama and two bakers laughing with desserts in hand" loading="lazy"></div></section>
+</div>
+
+<div class="view" data-v="visit" hidden>
+  <div class="top"><h1>Visit us</h1><p class="lede">154 Hawthorn Road, Caulfield North VIC 3161</p></div>
+  <section class="sec"><div class="split" style="align-items:start"><div class="copy"><h2>Book a table</h2><p>For one to ten people. For a bigger group, <a href="#catering">ask us about catering</a>.</p></div>
+    <form data-send="book"><label>Party size<select id="bp"></select></label><label>Date<input id="bd" type="date" required></label><label>Time<select id="bt" required></select></label><label>Name<input id="bn" required autocomplete="name"></label><label>Phone<input id="bh" type="tel" required autocomplete="tel"></label><label>Email<input id="be" type="email" autocomplete="email"></label><label class="w">Allergies, pram, high chair or anything else<textarea id="bm"></textarea></label><button class="btn gold">Request table</button></form></div></section>
+  <section class="sec" style="background:var(--grey)"><div class="split" style="align-items:start"><div class="copy"><h2>Opening hours</h2><dl class="hours"></dl><a class="btn gold" data-map target="_blank" rel="noopener">Get directions</a></div><div class="copy"><h2>Say hello</h2><p><a data-tel></a><br><a data-mail style="overflow-wrap:anywhere"></a></p><div class="row"><a class="btn gold" data-ig target="_blank" rel="noopener">Instagram</a><a class="btn gold" data-fb target="_blank" rel="noopener">Facebook</a></div></div></div></section>
+</div>
+
+<div class="view" data-v="gift" hidden>
+  <div class="top"><h1>Gift card</h1><p class="lede">Sent by email, to spend in the shop or online.</p></div>
+  <section class="sec"><div class="split"><img src="img/minis.jpg" alt="Rows of berry tarts, red velvet cakes and glazed hearts"><div class="copy" style="width:100%"><h2 id="gval">$50</h2><div class="amts" id="amts"></div><div class="form" style="width:100%"><label>For<input id="gn" placeholder="Their name"></label><label>Their email<input id="ge" type="email"></label><label class="w">Message<textarea id="gm"></textarea></label></div><button class="btn gold" id="gadd">Add to basket</button></div></div></section>
+</div>
+
+<div class="view" data-v="checkout" hidden>
+  <div class="top"><h1>Your basket</h1></div>
+  <section class="sec" id="co"><div><div id="items"></div>
+    <form id="order" style="margin-top:44px"><h3 class="w" style="color:var(--gold)">Pick up</h3><label>Date<input id="od" type="date" required></label><label>Time<select id="ot" required></select></label><label class="w">Note for the kitchen<textarea id="oo" placeholder="Name on the cake, allergies, candles"></textarea></label></form></div>
+    <aside class="panel"><h3 style="color:var(--gold);margin-bottom:18px">Summary</h3><form class="promo" id="pf"><input id="pc" aria-label="Promo code" placeholder="Promo code"><button class="btn gold">Apply</button></form><p id="pm" role="status" style="margin-top:8px">Try the sample code HELLO10.</p><div class="tot" id="tot"></div><button class="btn gold" id="place" form="order" style="width:100%">Continue to payment</button><p id="done" role="status" style="margin-top:14px;color:var(--soft)">Next, your name, phone and card on the shop's secure payment page.</p></aside></section>
+</div>
+</main>
+<footer><span class="logo" role="img" aria-label="Sweetheart Patisserie"></span><div class="f"><div><a href="#menu">Order</a><a href="#catering">Catering</a><a href="#gift">Gift card</a></div><div><a href="#story">Our story</a><a href="#visit">Visit and book</a><a data-ig target="_blank" rel="noopener">Instagram</a><a data-fb target="_blank" rel="noopener">Facebook</a></div><div><a data-map target="_blank" rel="noopener">154 Hawthorn Road<br>Caulfield North VIC 3161</a><a data-tel></a><a data-mail style="overflow-wrap:anywhere"></a></div></div><small>Draft for discussion with the shop. Orders, bookings and messages are not sent yet.</small></footer>
+<script src="data.js"></script>
+<script src="shop.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
