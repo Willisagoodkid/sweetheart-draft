@@ -72,18 +72,29 @@ addEventListener("keydown",e=>{if(view!="home"||scrollY>H*.5||/INPUT|TEXTAREA/.t
 const setAuto=v=>{auto=v;$("ap").setAttribute("d",v?"M9 6v12M15 6v12":"M8 5l11 7-11 7z");$("auto").setAttribute("aria-label",v?"Pause slideshow":"Play slideshow")};$("auto").onclick=()=>{touched=performance.now();setAuto(!auto)};setAuto(auto);
 
 /* ---------- text that flows along a curve ---------- */
-const WORDS="Buttery croissants, tall cakes, warm babka, berry tarts, ";let waves=[],lastY=0,drift=0;
-document.querySelectorAll(".wave").forEach((w,i)=>{w.innerHTML=`<svg viewBox="0 0 1440 330" aria-hidden="true"><path id="w${i}" fill="none" d="M-500 210C-260 60-40 60 180 170S640 330 900 200 1340 40 1560 150 1900 300 2100 180"/><text><textPath href="#w${i}">${WORDS.repeat(4)}</textPath></text></svg>`;const t=w.querySelector("textPath");waves.push({w,t,u:1})});
+/* Letters are drawn once and then moved as pictures, by the clock and not by the frame, so they glide instead of shaking. */
+const WORDS="Buttery croissants, tall cakes, warm babka, berry tarts, ",FS=104;let lastY=0,drift=0,push=0,flowed=0;
+const curve=(()=>{const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d","M-500 210C-260 60-40 60 180 170S640 330 900 200 1340 40 1560 150 1900 300 2100 180");const L=p.getTotalLength(),n=Math.ceil(L/4),pt=[];for(let i=0;i<=n;i++){const q=p.getPointAtLength(L*i/n);pt.push(q.x,q.y)}
+ const at=s=>{const f=cl(s/L)*n,k=Math.min(n-1,Math.floor(f)),r=f-k;return[mix(pt[k*2],pt[k*2+2],r),mix(pt[k*2+1],pt[k*2+3],r)]};return{L,at}})();
+const waves=[...document.querySelectorAll(".wave")].map(w=>{w.innerHTML='<canvas aria-hidden="true"></canvas>';const c=w.firstChild;return{w,c,g:c.getContext("2d"),k:0}});
+function letters(o){const dpr=Math.min(devicePixelRatio||1,2),w=o.c.clientWidth;if(!w)return;const k=w*dpr/1440,big=2/dpr*k,font=`400 ${FS*big}px Caslon,Georgia,serif`,m=document.createElement("canvas").getContext("2d");o.c.width=Math.round(1440*k);o.c.height=Math.round(330*k);o.k=k;m.font=font;
+ const color=getComputedStyle(o.w).color,gap=FS*.013,made={},pad=FS*.35;o.set=[...WORDS].map((ch,i)=>{const x=m.measureText(WORDS.slice(0,i)).width/big+gap*i,a=m.measureText(ch).width/big;
+  if(ch!=" "&&!made[ch]){const p=document.createElement("canvas"),g=p.getContext("2d");p.width=Math.ceil((a+pad*2)*big);p.height=Math.ceil(FS*1.6*big);g.font=font;g.fillStyle=color;g.fillText(ch,pad*big,FS*1.1*big);made[ch]={p,w:p.width/big,h:p.height/big}}return{x,a,pic:made[ch]}});
+ o.u=m.measureText(WORDS).width/big+gap*WORDS.length;o.pad=pad}
+function wavy(o){if(!o.k)letters(o);if(!o.k)return;const g=o.g,k=o.k;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,o.c.width,o.c.height);g.imageSmoothingQuality="high";
+ for(let s=-(drift%o.u);s<curve.L;s+=o.u)for(const l of o.set){if(!l.pic)continue;const m=s+l.x+l.a/2;if(m<4||m>curve.L-4)continue;const[x,y]=curve.at(m);if(x<-90||x>1530)continue;const a=curve.at(m-10),b=curve.at(m+10),d=Math.hypot(b[0]-a[0],b[1]-a[1]),c=(b[0]-a[0])/d*k,n=(b[1]-a[1])/d*k;
+  g.setTransform(c,n,-n,c,x*k,y*k);g.drawImage(l.pic.p,-l.a/2-o.pad,-FS*1.1,l.pic.w,l.pic.h)}}
+const redraw=()=>waves.forEach(o=>o.k=0);
 const seen=new ResizeObserver(fit);seen.observe($("hero"));SIDE.addEventListener("change",fit);document.fonts?.ready.then(fit);fit();
-const measure=()=>waves.forEach(o=>{try{o.u=o.t.getSubStringLength(0,WORDS.length)||1}catch(e){}});document.fonts?.ready.then(measure);
+addEventListener("resize",redraw);document.fonts?.load(`400 ${FS}px Caslon`).then(redraw,()=>{});
 
 /* ---------- skewed carousel: cards lean by position and by speed ---------- */
 const decks=[...document.querySelectorAll(".skew")].map(el=>{el.innerHTML=SLIDES.map(s=>`<figure><img src="img/${s[0]}.jpg" alt="${s[1]}" loading="lazy" draggable="false"><figcaption>${s[1]}</figcaption></figure>`).join("");
  let g=null;el.addEventListener("pointerdown",e=>{if(e.pointerType=="mouse")g={x:e.clientX,s:el.scrollLeft}});addEventListener("pointermove",e=>{if(g){el.style.scrollSnapType="none";el.scrollLeft=g.s-(e.clientX-g.x)}});addEventListener("pointerup",()=>{if(g){g=null;el.style.scrollSnapType="";}});
  return{el,x:0,v:0,set:false}});
 function flow(now){
- const dy=scrollY-lastY;lastY=scrollY;drift+=calm?0:.9+Math.abs(dy)*.25;
- for(const o of waves)if(o.w.offsetParent)o.t.setAttribute("startOffset",-(drift%o.u));
+ const dt=Math.min(.05,Math.max(.001,(now-flowed)/1000)),dy=scrollY-lastY;flowed=now;lastY=scrollY;push=mix(push,Math.min(Math.abs(dy)*.25/dt,420),1-Math.exp(-dt*5));if(!calm)drift+=(54+push)*dt;
+ for(const o of waves){if(!o.w.offsetParent)continue;const r=o.w.getBoundingClientRect();if(r.bottom>-40&&r.top<innerHeight+40&&(!calm||!o.k))wavy(o)}
  for(const d of decks){if(!d.el.offsetParent)continue;if(!d.set){d.set=true;const f=d.el.children[2];d.el.scrollLeft=f.offsetLeft-(d.el.clientWidth-f.offsetWidth)/2;d.x=d.el.scrollLeft}
   const x=d.el.scrollLeft;d.v=mix(d.v,x-d.x,.18);d.x=x;const m=x+d.el.clientWidth/2;
   if(!calm)for(const f of d.el.children){const k=cl((f.offsetLeft+f.offsetWidth/2-m)/520,-1.4,1.4),v=cl(d.v*.35,-9,9);f.firstChild.style.transform=`translateY(${Math.abs(k)*26}px) skewY(${(k*7+v).toFixed(2)}deg) scale(${(1-Math.abs(k)*.07).toFixed(3)})`}}}
@@ -96,7 +107,21 @@ function route(first){let h=location.hash.slice(1),part=null;if(h=="ask"){part=h
  sheet(false);if(part)$(part).scrollIntoView();else if(!first||h!="home")scrollTo(0,0);if(h=="checkout")drawCheckout();lastY=scrollY}
 function sheet(v){$("sheet").hidden=!v;$("open").setAttribute("aria-expanded",v);B.style.overflow=v?"hidden":"";if(v)$("shut").focus()}
 $("open").onclick=()=>sheet(true);$("shut").onclick=()=>{sheet(false);$("open").focus()};addEventListener("keydown",e=>{if(e.key=="Escape")sheet(false)});
-addEventListener("hashchange",()=>route());$("sheet").addEventListener("click",e=>{if(e.target.closest("a"))sheet(false)});
+$("sheet").addEventListener("click",e=>{const a=e.target.closest("a");if(a&&a.getAttribute("href")==(location.hash||"#home"))sheet(false)});
+/* Changing page: a drop lands where you tapped and the new page spreads out from it in soft rings of water. */
+let tap=null,going=null,swiped=false;addEventListener("click",e=>{if(e.target.closest("a"))tap={x:e.clientX,y:e.clientY,t:performance.now()}},true);
+addEventListener("popstate",e=>swiped=!!e.hasUAVisualTransition);
+function ripple(){const was=swiped;swiped=false;if(calm||was||document.hidden){route();return}
+ if(!document.startViewTransition){route();$("main").animate([{opacity:0},{opacity:1}],{duration:450,easing:"ease-out"});return}
+ const w=innerWidth,h=innerHeight,fresh=tap&&performance.now()-tap.t<1500&&(tap.x||tap.y),x=fresh?tap.x:w/2,y=fresh?tap.y:h*.42;tap=null;going?.skipTransition();
+ const root=document.documentElement,drop=$("drop"),far=Math.hypot(Math.max(x,w-x),Math.max(y,h-y)),band=Math.max(220,Math.min(far*.62,620));
+ root.style.setProperty("--rx",x+"px");root.style.setProperty("--ry",y+"px");root.style.setProperty("--rb",band+"px");
+ const vt=going=document.startViewTransition(()=>{drop.hidden=false;route()}),end=()=>{if(going==vt){going=null;drop.hidden=true}};
+ vt.ready.then(()=>{const time={duration:1050,easing:"cubic-bezier(.35,.25,.5,1)",fill:"both"},grow={"--rr":["0px",far+band+"px"]};
+  root.animate(grow,{...time,pseudoElement:"::view-transition-new(root)"});drop.animate(grow,time);
+  root.animate({transform:["scale(1)","scale(1.035)"]},{...time,pseudoElement:"::view-transition-old(root)"})}).catch(()=>{});
+ vt.finished.then(end,end)}
+addEventListener("hashchange",ripple);
 document.querySelectorAll('a[href="#home"]').forEach(a=>a.addEventListener("click",()=>{if(view=="home")scrollTo({top:0,behavior:calm?"auto":"smooth"})}));
 
 /* ---------- shop details ---------- */
