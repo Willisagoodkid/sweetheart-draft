@@ -114,12 +114,12 @@ addEventListener("popstate",e=>swiped=!!e.hasUAVisualTransition);
 function ripple(){const was=swiped;swiped=false;if(calm||was||document.hidden){route();return}
  if(!document.startViewTransition){route();$("main").animate([{opacity:0},{opacity:1}],{duration:450,easing:"ease-out"});return}
  const w=innerWidth,h=innerHeight,fresh=tap&&performance.now()-tap.t<1500&&(tap.x||tap.y),x=fresh?tap.x:w/2,y=fresh?tap.y:h*.42;tap=null;going?.skipTransition();
- const root=document.documentElement,drop=$("drop"),far=Math.hypot(Math.max(x,w-x),Math.max(y,h-y)),band=Math.max(220,Math.min(far*.62,620));
- root.style.setProperty("--rx",x+"px");root.style.setProperty("--ry",y+"px");root.style.setProperty("--rb",band+"px");
+ const root=document.documentElement,drop=$("drop"),far=Math.hypot(Math.max(x,w-x),Math.max(y,h-y)),unit=Math.max(560,Math.min(Math.max(w,h)*.8,1000));
+ root.style.setProperty("--rx",x+"px");root.style.setProperty("--ry",y+"px");root.style.setProperty("--ru",unit+"px");
  const vt=going=document.startViewTransition(()=>{drop.hidden=false;route()}),end=()=>{if(going==vt){going=null;drop.hidden=true}};
- vt.ready.then(()=>{const time={duration:1050,easing:"cubic-bezier(.35,.25,.5,1)",fill:"both"},grow={"--rr":["0px",far+band+"px"]};
-  root.animate(grow,{...time,pseudoElement:"::view-transition-new(root)"});drop.animate(grow,time);
-  root.animate({transform:["scale(1)","scale(1.035)"]},{...time,pseudoElement:"::view-transition-old(root)"})}).catch(()=>{});
+ vt.ready.then(()=>{const time={duration:1600,fill:"both"};
+  root.animate({"--rr":[-.28*unit+"px",far+.35*unit+"px"]},{...time,easing:"cubic-bezier(.22,.24,.6,.84)",pseudoElement:"::view-transition"});
+  for(const n of["soft","deep"])root.animate({opacity:[0,1,1],offset:[0,.1,1]},{...time,pseudoElement:`::view-transition-group(${n})`})}).catch(()=>{});
  vt.finished.then(end,end)}
 addEventListener("hashchange",ripple);
 document.querySelectorAll('a[href="#home"]').forEach(a=>a.addEventListener("click",()=>{if(view=="home")scrollTo({top:0,behavior:calm?"auto":"smooth"})}));
